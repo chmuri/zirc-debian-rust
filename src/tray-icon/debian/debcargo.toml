@@ -1,0 +1,6 @@
+overlay = "."
+uploaders = ["zirc contributors <maintainers@example.org>"]
+collapse_features = true
+
+# Wave 2: target upstream crate tray-icon 0.21.0
+# Verify exact C build-deps and feature flags inside debian:trixie / ubuntu:26.04 / debian:sid.

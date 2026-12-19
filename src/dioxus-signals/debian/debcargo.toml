@@ -1,0 +1,6 @@
+overlay = "."
+uploaders = ["zirc contributors <maintainers@example.org>"]
+collapse_features = true
+
+# Wave 3: target upstream crate dioxus-signals 0.7.10
+# Verify exact C build-deps and feature flags inside debian:trixie / ubuntu:26.04 / debian:sid.
