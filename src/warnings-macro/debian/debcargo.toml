@@ -1,0 +1,5 @@
+overlay = "."
+uploaders = ["zirc contributors <maintainers@example.org>"]
+collapse_features = true
+
+# Wave 1: companion proc-macro crate for warnings 0.2.1

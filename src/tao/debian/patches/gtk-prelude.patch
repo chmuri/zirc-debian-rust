@@ -1,0 +1,13 @@
+From: chmuri <chmuri@gmail.com>
+Subject: tao 0.34.0: import GtkWindowExt/WidgetExt from gtk::prelude
+
+In gtk 0.18.1 (Debian 13 / Ubuntu 26.04), `gtk::traits` is private;
+import `GtkWindowExt` and `WidgetExt` from `gtk::prelude`.
+
+--- a/src/platform_impl/linux/util.rs
++++ b/src/platform_impl/linux/util.rs
+@@ -10,7 +10,7 @@
+   glib::{self},
+-  traits::{GtkWindowExt, WidgetExt},
++  prelude::{GtkWindowExt, WidgetExt},
+ };

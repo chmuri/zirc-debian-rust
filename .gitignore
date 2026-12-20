@@ -1,0 +1,9 @@
+build/
+gtk018-build/
+local-repo/
+local-repo-resolute/
+log-*.txt
+*.deb
+*.buildinfo
+*.changes
+*.orig.tar.gz

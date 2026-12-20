@@ -1,0 +1,12 @@
+From: chmuri <chmuri@gmail.com>
+Subject: rfd 0.17.2: avoid Option::unwrap_or_default on *const i8 (rustc 1.85)
+
+Debian 13 (trixie) ships rustc 1.85.1, where `impl Default for *const T`
+is not yet stabilized. Replace `.unwrap_or_default()` with
+`.unwrap_or(core::ptr::null())`.
+
+--- a/src/backend/xdg_desktop_portal/portal/libdbus.rs
++++ b/src/backend/xdg_desktop_portal/portal/libdbus.rs
+@@ -348,7 +348,7 @@
+                     signature.map(|s| s.as_ptr()).unwrap_or_default(),
++                    signature.map(|s| s.as_ptr()).unwrap_or(core::ptr::null()),

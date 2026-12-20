@@ -1,0 +1,10 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -74,5 +74,5 @@
+ [dependencies.parking_lot]
+-version = "0.12.4"
++version = "0.12.3"
+ 
+ [dependencies.tracing]
+-version = "0.1.41"
++version = "0.1.40"

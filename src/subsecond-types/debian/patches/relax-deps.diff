@@ -1,0 +1,7 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -38,3 +38,3 @@
+ [dependencies.serde]
+-version = "1.0.225"
++version = "1.0.217"
+ features = ["derive"]

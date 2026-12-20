@@ -1,0 +1,15 @@
+From: chmuri <chmuri@gmail.com>
+Subject: dioxus-desktop 0.7.10: gate open_devtools/close_devtools behind feature
+
+`wry::WebView::open_devtools()` and `close_devtools()` are only available
+when the `devtools` feature is enabled.
+
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -142,8 +142,8 @@
+-                        wv.open_devtools();
++                        #[cfg(feature = "devtools")] wv.open_devtools();
+                     }
+                     false => {
+-                        wv.close_devtools();
++                        #[cfg(feature = "devtools")] wv.close_devtools();
