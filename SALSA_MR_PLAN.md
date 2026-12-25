@@ -57,7 +57,7 @@ Add `src/<crate>` (`<crate> <version>`) required for packaging `zirc`
 
 Checked with `glab mr list --author=@me --all -R https://salsa.debian.org/rust-team/debcargo-conf` and `glab ci list/get -R https://salsa.debian.org/chmuri/debcargo-conf`. Pipeline IDs below are the latest known for each branch; earlier failed attempts are omitted unless relevant to the current fix.
 
-**Summary:** 14 related MRs — 5 open, 8 merged, 1 closed. The latest pipelines for Wave 2 MRs !1728 and !1729 fail because `librust-keyboard-types-0.7+default-dev` is not yet available in Debian unstable; MR !1694 is merged, but its package is not in the build archive yet. Do not treat these as source-code failures or keep retrying them until the package is published. MR !1730 has a new pipeline running after the test fix was pushed.
+**Summary:** 14 related MRs — 5 open, 8 merged, 1 closed. The latest pipelines for Wave 2 MRs !1728 and !1729 fail because `librust-keyboard-types-0.7+default-dev` is not yet available in Debian unstable; MR !1694 is merged, but its package is not in the build archive yet. Do not treat these as source-code failures or keep retrying them until the package is published. The fix pushed to MR !1730 is verified by pipeline #1247765 (success).
 
 | Plan item | Package(s) | MR(s) | MR state | Latest pipeline | Notes |
 |---:|---|---|---|---|---|
@@ -72,7 +72,7 @@ Checked with `glab mr list --author=@me --all -R https://salsa.debian.org/rust-t
 | 9 | `muda` | [!1728](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1728) | Open | #1247715 failed | Build dependency `librust-keyboard-types-0.7+default-dev` is not in unstable yet. |
 | 10 | `global-hotkey` | [!1729](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1729) | Open | #1247716 failed (retry job #10918011 also failed) | Retry confirmed the same missing `keyboard-types` archive dependency. |
 | 11 | `rfd` | — | Not submitted | — | No MR found. |
-| 12 | `libappindicator-sys` | [!1730](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1730) | Open | #1247765 running | Pushed commit `e05f7704`; replaces bindgen's null-pointer offset calculations with `std::mem::offset_of!`. Local offline crate tests: 13 passed. Previous pipeline #1247749 failed on this test. |
+| 12 | `libappindicator-sys` | [!1730](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1730) | Open | #1247765 success | Pushed commit `e05f7704`; replaces bindgen's null-pointer offset calculations with `std::mem::offset_of!`. Local offline crate tests: 13 passed. Previous pipeline #1247749 failed on this test. |
 | 12 | `libappindicator` | — | Not submitted | — | No separate wrapper MR found. |
 | 13 | `tray-icon` | — | Not submitted | — | No MR found. |
 | 14 | `tao` | — | Not submitted | — | No MR found. |
@@ -89,4 +89,3 @@ Checked with `glab mr list --author=@me --all -R https://salsa.debian.org/rust-t
 ### Follow-up actions
 
 - Wait for `keyboard-types` to appear in the Debian unstable build archive, then retry pipelines for MRs !1728 and !1729.
-- Check pipeline #1247765 on MR !1730; if it fails for a new reason, fix that failure before considering the MR ready.
