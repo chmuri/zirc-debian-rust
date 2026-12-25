@@ -52,3 +52,41 @@ Add `src/<crate>` (`<crate> <version>`) required for packaging `zirc`
 - Checked with `lintian`
 - Patches (if any): `<list from src/<crate>/debian/patches/>`
 ```
+
+## Live Salsa MR Status — 2026-12-25
+
+Checked with `glab mr list --author=@me --all -R https://salsa.debian.org/rust-team/debcargo-conf` and `glab ci list/get -R https://salsa.debian.org/chmuri/debcargo-conf`. Pipeline IDs below are the latest known for each branch; earlier failed attempts are omitted unless relevant to the current fix.
+
+**Summary:** 14 related MRs — 5 open, 8 merged, 1 closed. The latest pipelines for Wave 2 MRs !1728 and !1729 fail because `librust-keyboard-types-0.7+default-dev` is not yet available in Debian unstable; MR !1694 is merged, but its package is not in the build archive yet. Do not treat these as source-code failures or keep retrying them until the package is published. MR !1730 has a new pipeline running after the test fix was pushed.
+
+| Plan item | Package(s) | MR(s) | MR state | Latest pipeline | Notes |
+|---:|---|---|---|---|---|
+| 1 | `longest-increasing-subsequence` | [!1689](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1689), [!1710](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1710) | Merged; copyright follow-up merged | #1244327 success; #1246703 success | Follow-up corrects copyright holders/years. |
+| 2 | `warnings-macro` | [!1690](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1690), [!1711](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1711) | Merged; copyright follow-up merged | #1244328 success; #1246704 success | Follow-up adds Evan Almloff to copyright. |
+| 3 | `warnings` | [!1691](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1691) | Merged | #1246708 success |  |
+| 4 | `dlopen2_derive` | [!1692](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1692), [!1709](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1709) | Merged; license/copyright follow-up merged | #1244331 success; #1246702 success | Follow-up records MIT-only licensing and copyright holders. |
+| 5 | `dlopen2` | [!1693](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1693) | Open | #1247646 success |  |
+| 6 | `keyboard-types` | [!1694](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1694) | Merged | #1244396 success | Merged in Salsa; not yet available in the unstable build archive. |
+| 7 | `rustc-hash` | [!1695](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1695) | Closed, not merged | #1244334 success | Revisit or replace if still required. |
+| 8 | `tao-macros` | [!1727](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1727) | Open | #1247714 success |  |
+| 9 | `muda` | [!1728](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1728) | Open | #1247715 failed | Build dependency `librust-keyboard-types-0.7+default-dev` is not in unstable yet. |
+| 10 | `global-hotkey` | [!1729](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1729) | Open | #1247716 failed (retry job #10918011 also failed) | Retry confirmed the same missing `keyboard-types` archive dependency. |
+| 11 | `rfd` | — | Not submitted | — | No MR found. |
+| 12 | `libappindicator-sys` | [!1730](https://salsa.debian.org/rust-team/debcargo-conf/-/merge_requests/1730) | Open | #1247765 running | Pushed commit `e05f7704`; replaces bindgen's null-pointer offset calculations with `std::mem::offset_of!`. Local offline crate tests: 13 passed. Previous pipeline #1247749 failed on this test. |
+| 12 | `libappindicator` | — | Not submitted | — | No separate wrapper MR found. |
+| 13 | `tray-icon` | — | Not submitted | — | No MR found. |
+| 14 | `tao` | — | Not submitted | — | No MR found. |
+| 15 | `wry` | — | Not submitted | — | No MR found. |
+| 16 | `generational-box` | — | Not submitted | — | No MR found. |
+| 17 | `dioxus-core-types` | — | Not submitted | — | No MR found. |
+| 18 | `subsecond-types`, `subsecond` | — | Not submitted | — | No MR found. |
+| 19 | `dioxus-core`, `dioxus-core-macro` | — | Not submitted | — | No MR found. |
+| 20 | `dioxus-signals`, `dioxus-hooks` | — | Not submitted | — | No MR found. |
+| 21 | `dioxus-config-macros`, `dioxus-rsx`, `dioxus-html`, `dioxus-document` | — | Not submitted | — | No MR found. |
+| 22 | `dioxus-asset-resolver`, `dioxus-cli-config`, `dioxus-history`, `dioxus-interpreter-js` | — | Not submitted | — | No MR found. |
+| 23 | `dioxus-desktop` | — | Not submitted | — | No MR found. |
+
+### Follow-up actions
+
+- Wait for `keyboard-types` to appear in the Debian unstable build archive, then retry pipelines for MRs !1728 and !1729.
+- Check pipeline #1247765 on MR !1730; if it fails for a new reason, fix that failure before considering the MR ready.
